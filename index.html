@@ -91,6 +91,35 @@
             font-size: 0.95em;
         }
         
+        /* Bloqueio de votação */
+        .voting-locked {
+            background: rgba(255, 0, 102, 0.2);
+            border: 2px solid #ff0066;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .voting-locked h2 {
+            font-size: 2em;
+            color: #ff0066;
+            margin-bottom: 20px;
+        }
+        
+        .voting-locked p {
+            font-size: 1.2em;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        
+        .voting-locked .time {
+            font-size: 1.5em;
+            color: #00ff96;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
         /* Enquete de Cores */
         .color-poll-section {
             margin-top: 50px;
@@ -165,9 +194,14 @@
             width: 100%;
         }
 
-        .color-vote-btn:hover {
+        .color-vote-btn:hover:not(:disabled) {
             background: rgba(255, 0, 102, 0.3);
             box-shadow: 0 0 10px rgba(255, 0, 102, 0.5);
+        }
+        
+        .color-vote-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         /* Voting Cards Grid (Logotipos) */
@@ -296,7 +330,7 @@
             background: rgba(0, 255, 150, 0.1);
         }
 
-        .vote-btn.like:hover {
+        .vote-btn.like:hover:not(:disabled) {
             background: rgba(0, 255, 150, 0.3);
             box-shadow: 0 0 15px rgba(0, 255, 150, 0.5);
         }
@@ -312,7 +346,7 @@
             background: rgba(255, 0, 102, 0.1);
         }
 
-        .vote-btn.dislike:hover {
+        .vote-btn.dislike:hover:not(:disabled) {
             background: rgba(255, 0, 102, 0.3);
             box-shadow: 0 0 15px rgba(255, 0, 102, 0.5);
         }
@@ -320,6 +354,11 @@
         .vote-btn.dislike.active {
             background: rgba(255, 0, 102, 0.5);
             box-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
+        }
+        
+        .vote-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
         /* Progress Bar */
@@ -356,16 +395,16 @@
         .ranking-section {
             margin-top: 60px;
             padding: 30px;
-            background: rgba(0, 0, 0, 0.3);
-            border: 2px solid rgba(255, 0, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
             border-radius: 15px;
+            border: 2px solid rgba(0, 255, 255, 0.3);
         }
 
         .ranking-section h2 {
-            font-size: 1.8em;
+            font-size: 2em;
             margin-bottom: 30px;
             text-align: center;
-            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+            background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -375,28 +414,30 @@
 
         .ranking-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 20px;
         }
 
         .ranking-item {
             background: rgba(0, 0, 0, 0.5);
-            border: 2px solid rgba(0, 255, 150, 0.2);
+            border: 2px solid rgba(0, 255, 255, 0.2);
             border-radius: 10px;
             padding: 20px;
-            text-align: center;
+            display: flex;
+            align-items: center;
+            gap: 20px;
             transition: all 0.3s ease;
         }
 
         .ranking-item:hover {
-            border-color: rgba(0, 255, 150, 0.6);
-            box-shadow: 0 0 15px rgba(0, 255, 150, 0.2);
+            border-color: rgba(0, 255, 255, 0.6);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
         }
 
         .ranking-position {
-            font-size: 2.5em;
+            font-size: 2em;
             font-weight: bold;
-            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+            background: linear-gradient(135deg, #00ffff 0%, #ff00ff 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -472,13 +513,20 @@
                 <div class="countdown-timer" id="countdown">00:00:00</div>
             </div>
             <div class="voting-info">
-                <p><strong>Votação iniciada:</strong> Hoje</p>
+                <p><strong>Votação inicia:</strong> Hoje às 19:00h</p>
                 <p><strong>Votação termina:</strong> Amanhã à Meia-Noite</p>
             </div>
         </div>
         
+        <!-- Bloqueio de votação -->
+        <div class="voting-locked" id="votingLocked" style="display: none;">
+            <h2>🔒 Votação ainda não iniciou!</h2>
+            <p>A votação começará hoje às 19:00h</p>
+            <p class="time" id="timeUntilVoting">Aguarde...</p>
+        </div>
+        
         <!-- Enquete de Cores -->
-        <div class="color-poll-section">
+        <div class="color-poll-section" id="colorSection">
             <h2>1. Escolha a Cor da Camiseta</h2>
             <div class="color-grid" id="colorGrid">
                 <!-- Cards de Cores serão inseridos aqui via JavaScript -->
@@ -486,7 +534,7 @@
         </div>
 
         <!-- Enquete de Logotipos -->
-        <div class="logo-poll-section">
+        <div class="logo-poll-section" id="logoSection">
             <h2>2. Escolha o Logotipo/Design</h2>
             <div class="voting-grid" id="logoVotingGrid">
                 <!-- Cards de Logotipos serão inseridos aqui via JavaScript -->
@@ -494,7 +542,7 @@
         </div>
 
         <!-- Ranking Section -->
-        <div class="ranking-section">
+        <div class="ranking-section" id="rankingSection">
             <h2>🏆 Placar em Tempo Real (Logotipos)</h2>
             <div class="ranking-grid" id="rankingGrid">
                 <!-- Ranking será inserido aqui via JavaScript -->
@@ -503,46 +551,61 @@
     </div>
 
     <script>
-        // Dados das Cores (Enquete 1)
+        // Dados das Cores
         const colors = [
-            { id: 'color1', name: 'Preto', image: 'IMG_8617.jpeg', votes: 0 },
-            { id: 'color2', name: 'Cinza Chumbo', image: 'IMG_8616.jpeg', votes: 0 },
-            { id: 'color3', name: 'Azul Marinho', image: 'IMG_8615.jpeg', votes: 0 }
+            {
+                id: 'preto',
+                name: 'Preto',
+                image: 'IMG_8615.jpeg',
+                votes: 0
+            },
+            {
+                id: 'branco',
+                name: 'Branco',
+                image: 'IMG_8616.jpeg',
+                votes: 0
+            },
+            {
+                id: 'cinza',
+                name: 'Cinza',
+                image: 'IMG_8617.jpeg',
+                votes: 0
+            }
         ];
 
-        // Dados dos Logotipos (Enquete 2)
+        // Dados das Camisetas (Logotipos)
         const tshirts = [
             {
                 id: 1,
-                name: 'Clássica Neon',
+                name: 'Veloucos Classic',
                 front: 'IMG_8603.jpeg',
                 back: 'IMG_8602.jpeg',
                 votes: 0
             },
             {
                 id: 2,
-                name: 'Elegância Vibrante',
+                name: 'Bike Minimalista',
                 front: 'IMG_8599.jpeg',
                 back: 'IMG_8598.jpeg',
                 votes: 0
             },
             {
                 id: 3,
-                name: 'Energia em Grupo',
+                name: 'Veloucos Urbano',
                 front: 'IMG_8590.jpeg',
                 back: 'IMG_8589.jpeg',
                 votes: 0
             },
             {
                 id: 4,
-                name: 'Rock\'n\'Roll Neon',
+                name: 'Ciclista Moderno',
                 front: 'IMG_8588.jpeg',
                 back: 'IMG_8587.jpeg',
                 votes: 0
             },
             {
                 id: 5,
-                name: 'Verão Vibrante',
+                name: 'Design Sem Infinito',
                 front: 'design_sem_infinito.png',
                 back: '05f2ec2e-11ea-43d3-b676-9fa4105dba1d.jpeg',
                 votes: 0
@@ -555,6 +618,48 @@
                 votes: 0
             }
         ];
+
+        // Verificar se a votação está liberada
+        function isVotingAllowed() {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 19, 0, 0); // Hoje às 19:00
+            return now >= today;
+        }
+
+        // Atualizar interface baseado no status da votação
+        function updateVotingStatus() {
+            const allowed = isVotingAllowed();
+            const lockedDiv = document.getElementById('votingLocked');
+            const colorSection = document.getElementById('colorSection');
+            const logoSection = document.getElementById('logoSection');
+            const rankingSection = document.getElementById('rankingSection');
+            
+            if (!allowed) {
+                lockedDiv.style.display = 'block';
+                colorSection.style.opacity = '0.3';
+                logoSection.style.opacity = '0.3';
+                rankingSection.style.opacity = '0.3';
+                
+                // Atualizar tempo até votação
+                const now = new Date();
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 19, 0, 0);
+                const diff = today - now;
+                
+                if (diff > 0) {
+                    const hours = Math.floor(diff / (1000 * 60 * 60));
+                    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                    
+                    document.getElementById('timeUntilVoting').textContent = 
+                        `Faltam ${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                }
+            } else {
+                lockedDiv.style.display = 'none';
+                colorSection.style.opacity = '1';
+                logoSection.style.opacity = '1';
+                rankingSection.style.opacity = '1';
+            }
+        }
 
         // Inicializar dados do localStorage
         function initializeVotes() {
@@ -598,6 +703,7 @@
             grid.innerHTML = '';
             
             const totalColorVotes = colors.reduce((sum, color) => sum + color.votes, 0);
+            const votingAllowed = isVotingAllowed();
 
             colors.forEach((color) => {
                 const card = document.createElement('div');
@@ -617,8 +723,8 @@
                             <div class="progress-fill" style="width: ${percentage}%"></div>
                         </div>
                     </div>
-                    <button class="color-vote-btn" onclick="voteForColor('${color.id}')">
-                        VOTAR NESTA COR
+                    <button class="color-vote-btn" onclick="voteForColor('${color.id}')" ${!votingAllowed ? 'disabled' : ''}>
+                        ${votingAllowed ? 'VOTAR NESTA COR' : 'AGUARDE 19:00H'}
                     </button>
                 `;
                 grid.appendChild(card);
@@ -627,6 +733,11 @@
         
         // Registrar voto de Cor
         function voteForColor(id) {
+            if (!isVotingAllowed()) {
+                alert('A votação ainda não começou! Aguarde até às 19:00h');
+                return;
+            }
+            
             const color = colors.find(c => c.id === id);
             if (color) {
                 color.votes++;
@@ -641,6 +752,7 @@
             grid.innerHTML = '';
 
             const totalLogoVotes = tshirts.reduce((sum, shirt) => sum + shirt.votes, 0);
+            const votingAllowed = isVotingAllowed();
 
             tshirts.forEach((shirt) => {
                 const card = document.createElement('div');
@@ -650,28 +762,28 @@
 
                 card.innerHTML = `
                     <div class="images-container">
+                        <div class="card-number">${shirt.id}</div>
                         <div class="image-label">Frente</div>
                         <div class="image-label back">Costas</div>
-                        <div class="card-number">${shirt.id}</div>
                         <div class="image-wrapper">
-                            <img src="images/${shirt.front}" alt="${shirt.name} - Frente" loading="lazy">
+                            <img src="images/${shirt.front}" alt="${shirt.name} - Frente">
                         </div>
                         <div class="image-wrapper">
-                            <img src="images/${shirt.back}" alt="${shirt.name} - Costas" loading="lazy">
+                            <img src="images/${shirt.back}" alt="${shirt.name} - Costas">
                         </div>
                     </div>
                     <div class="voting-buttons">
-                        <button class="vote-btn like" onclick="voteForLogo(${shirt.id}, true)">
-                            <span class="emoji">👍</span> Gostei
+                        <button class="vote-btn like" onclick="vote(${shirt.id}, 'like')" ${!votingAllowed ? 'disabled' : ''}>
+                            <span class="emoji">👍</span> ${votingAllowed ? 'GOSTEI' : 'AGUARDE 19:00H'}
                         </button>
-                        <button class="vote-btn dislike" onclick="voteForLogo(${shirt.id}, false)">
-                            <span class="emoji">👎</span> Não Gostei
+                        <button class="vote-btn dislike" onclick="vote(${shirt.id}, 'dislike')" ${!votingAllowed ? 'disabled' : ''}>
+                            <span class="emoji">👎</span> ${votingAllowed ? 'NÃO GOSTEI' : 'AGUARDE 19:00H'}
                         </button>
                     </div>
                     <div class="progress-container">
                         <div class="progress-label">
-                            <span>Votos: <strong>${shirt.votes}</strong></span>
-                            <span>${percentage}%</span>
+                            <span>${shirt.name}</span>
+                            <span><strong>${shirt.votes}</strong> votos (${percentage}%)</span>
                         </div>
                         <div class="progress-bar">
                             <div class="progress-fill" style="width: ${percentage}%"></div>
@@ -682,22 +794,25 @@
             });
         }
 
-        // Registrar voto de Logotipo
-        function voteForLogo(id, isLike) {
-            const shirt = tshirts.find(s => s.id === id);
-            if (shirt) {
-                // O botão de "Não Gostei" ainda conta como voto para o item
-                // A lógica de ranking é baseada no total de votos (like + dislike)
-                shirt.votes++; 
+        // Registrar voto
+        function vote(shirtId, type) {
+            if (!isVotingAllowed()) {
+                alert('A votação ainda não começou! Aguarde até às 19:00h');
+                return;
+            }
+            
+            const shirt = tshirts.find(s => s.id === shirtId);
+            if (shirt && type === 'like') {
+                shirt.votes++;
                 saveLogoVotes();
                 renderLogoVotingCards();
                 updateRanking();
             }
         }
 
-        // Atualizar ranking (Logotipos)
+        // Atualizar ranking
         function updateRanking() {
-            const ranking = [...tshirts].sort((a, b) => b.votes - a.votes).slice(0, 6);
+            const ranking = [...tshirts].sort((a, b) => b.votes - a.votes);
             const rankingGrid = document.getElementById('rankingGrid');
             rankingGrid.innerHTML = '';
 
@@ -742,14 +857,21 @@
         // Inicializar página
         function init() {
             initializeVotes();
+            updateVotingStatus();
             renderColorCards();
             renderLogoVotingCards();
             updateRanking();
             updateCountdown();
 
+            // Atualizar status de votação a cada segundo
+            setInterval(() => {
+                updateVotingStatus();
+            }, 1000);
+
             // Atualizar ranking a cada 2 segundos
             setInterval(() => {
                 renderColorCards(); // Atualiza a barra de progresso das cores
+                renderLogoVotingCards(); // Atualiza os botões de votação
                 updateRanking(); // Atualiza o ranking dos logotipos
             }, 2000);
         }
@@ -760,4 +882,3 @@
     </script>
 </body>
 </html>
-
