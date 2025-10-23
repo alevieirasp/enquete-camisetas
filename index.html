@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enquete de Camisetas - Aula Especial #Veloucos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 2px solid rgba(0, 255, 150, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00ff96 0%, #ff00ff 50%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #b0b0b0;
+            margin-bottom: 20px;
+        }
+
+        /* Countdown Timer */
+        .countdown-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-box {
+            background: rgba(255, 0, 255, 0.1);
+            border: 2px solid #ff00ff;
+            border-radius: 10px;
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .countdown-box h3 {
+            font-size: 0.9em;
+            color: #ff00ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .countdown-timer {
+            font-size: 2em;
+            font-weight: bold;
+            color: #00ff96;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+        }
+
+        .voting-info {
+            text-align: center;
+            color: #b0b0b0;
+            font-size: 0.95em;
+        }
+        
+        /* Enquete de Cores */
+        .color-poll-section {
+            margin-top: 50px;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 0, 102, 0.3);
+        }
+
+        .color-poll-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #ff00ff 0%, #ff0066 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .color-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            width: 30%;
+            min-width: 200px;
+            transition: all 0.3s ease;
+        }
+
+        .color-option:hover {
+            border-color: #ff0066;
+            box-shadow: 0 0 15px rgba(255, 0, 102, 0.5);
+        }
+
+        .color-option img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            max-height: 300px;
+            object-fit: cover;
+        }
+
+        .color-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #00ff96;
+            margin-bottom: 10px;
+        }
+        
+        .color-vote-btn {
+            padding: 10px 20px;
+            border: 2px solid #ff0066;
+            color: #ff0066;
+            background: rgba(255, 0, 102, 0.1);
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .color-vote-btn:hover {
+            background: rgba(255, 0, 102, 0.3);
+            box-shadow: 0 0 10px rgba(255, 0, 102, 0.5);
+        }
+
+        /* Voting Cards Grid (Logotipos) */
+        .logo-poll-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #00ff96 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .voting-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 255, 150, 0.2);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 255, 150, 0.6);
+            box-shadow: 0 0 20px rgba(0, 255, 150, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .card-number {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: rgba(0, 255, 150, 0.8);
+            color: #000;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            z-index: 10;
+        }
+
+        .images-container {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .image-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 350px;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            color: #00ff96;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .image-label.back {
+            left: auto;
+            right: 20px;
+        }
+
+        /* Voting Buttons */
+        .voting-buttons {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            justify-content: center;
+        }
+
+        .vote-btn {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .vote-btn.like {
+            border-color: #00ff96;
+            color: #00ff96;
+            background: rgba(0, 255, 150, 0.1);
+        }
+
+        .vote-btn.like:hover {
+            background: rgba(0, 255, 150, 0.3);
+            box-shadow: 0 0 15px rgba(0, 255, 150, 0.5);
+        }
+
+        .vote-btn.like.active {
+            background: rgba(0, 255, 150, 0.5);
+            box-shadow: 0 0 20px rgba(0, 255, 150, 0.8);
+        }
+
+        .vote-btn.dislike {
+            border-color: #ff0066;
+            color: #ff0066;
+            background: rgba(255, 0, 102, 0.1);
+        }
+
+        .vote-btn.dislike:hover {
+            background: rgba(255, 0, 102, 0.3);
+            box-shadow: 0 0 15px rgba(255, 0, 102, 0.5);
+        }
+
+        .vote-btn.dislike.active {
+            background: rgba(255, 0, 102, 0.5);
+            box-shadow: 0 0 20px rgba(255, 0, 102, 0.8);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff96 0%, #00ffff 100%);
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+
+        /* Ranking Section */
+        .ranking-section {
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 0, 255, 0.3);
+            border-radius: 15px;
+        }
+
+        .ranking-section h2 {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .ranking-item {
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(0, 255, 150, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .ranking-item:hover {
+            border-color: rgba(0, 255, 150, 0.6);
+            box-shadow: 0 0 15px rgba(0, 255, 150, 0.2);
+        }
+
+        .ranking-position {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .ranking-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #00ff96;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ranking-votes {
+            font-size: 1.3em;
+            color: #b0b0b0;
+        }
+
+        .ranking-votes strong {
+            color: #00ffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .voting-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .image-wrapper {
+                height: 250px;
+            }
+
+            .countdown-section {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .ranking-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-option {
+                width: 100%;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎨 Enquete de Camisetas 2025</h1>
+            <p>Escolha sua cor e design favorito para a Aula Especial #Veloucos!</p>
+            <div class="voting-info">
+                <p>Você pode votar quantas vezes quiser! 🗳️</p>
+            </div>
+        </div>
+
+        <!-- Countdown Section -->
+        <div class="countdown-section">
+            <div class="countdown-box">
+                <h3>⏱️ Votação Termina Em:</h3>
+                <div class="countdown-timer" id="countdown">00:00:00</div>
+            </div>
+            <div class="voting-info">
+                <p><strong>Votação iniciada:</strong> Hoje</p>
+                <p><strong>Votação termina:</strong> Amanhã à Meia-Noite</p>
+            </div>
+        </div>
+        
+        <!-- Enquete de Cores -->
+        <div class="color-poll-section">
+            <h2>1. Escolha a Cor da Camiseta</h2>
+            <div class="color-grid" id="colorGrid">
+                <!-- Cards de Cores serão inseridos aqui via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Enquete de Logotipos -->
+        <div class="logo-poll-section">
+            <h2>2. Escolha o Logotipo/Design</h2>
+            <div class="voting-grid" id="logoVotingGrid">
+                <!-- Cards de Logotipos serão inseridos aqui via JavaScript -->
+            </div>
+        </div>
+
+        <!-- Ranking Section -->
+        <div class="ranking-section">
+            <h2>🏆 Placar em Tempo Real (Logotipos)</h2>
+            <div class="ranking-grid" id="rankingGrid">
+                <!-- Ranking será inserido aqui via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados das Cores (Enquete 1)
+        const colors = [
+            { id: 'color1', name: 'Preto', image: 'IMG_8617.jpeg', votes: 0 },
+            { id: 'color2', name: 'Cinza Chumbo', image: 'IMG_8616.jpeg', votes: 0 },
+            { id: 'color3', name: 'Azul Marinho', image: 'IMG_8615.jpeg', votes: 0 }
+        ];
+
+        // Dados dos Logotipos (Enquete 2)
+        const tshirts = [
+            {
+                id: 1,
+                name: 'Clássica Neon',
+                front: 'IMG_8603.jpeg',
+                back: 'IMG_8602.jpeg',
+                votes: 0
+            },
+            {
+                id: 2,
+                name: 'Elegância Vibrante',
+                front: 'IMG_8599.jpeg',
+                back: 'IMG_8598.jpeg',
+                votes: 0
+            },
+            {
+                id: 3,
+                name: 'Energia em Grupo',
+                front: 'IMG_8590.jpeg',
+                back: 'IMG_8589.jpeg',
+                votes: 0
+            },
+            {
+                id: 4,
+                name: 'Rock\'n\'Roll Neon',
+                front: 'IMG_8588.jpeg',
+                back: 'IMG_8587.jpeg',
+                votes: 0
+            },
+            {
+                id: 5,
+                name: 'Verão Vibrante',
+                front: 'design_sem_infinito.png',
+                back: '05f2ec2e-11ea-43d3-b676-9fa4105dba1d.jpeg',
+                votes: 0
+            },
+            {
+                id: 6,
+                name: 'Infinito Neon',
+                front: 'IMG_8584.jpeg',
+                back: 'IMG_8583.jpeg',
+                votes: 0
+            }
+        ];
+
+        // Inicializar dados do localStorage
+        function initializeVotes() {
+            // Inicializar votos de Logotipos
+            const storedLogos = localStorage.getItem('logoVotes');
+            if (storedLogos) {
+                const votes = JSON.parse(storedLogos);
+                tshirts.forEach((shirt, index) => {
+                    if (votes[index] !== undefined) {
+                        shirt.votes = votes[index];
+                    }
+                });
+            }
+            
+            // Inicializar votos de Cores
+            const storedColors = localStorage.getItem('colorVotes');
+            if (storedColors) {
+                const votes = JSON.parse(storedColors);
+                colors.forEach((color, index) => {
+                    if (votes[index] !== undefined) {
+                        color.votes = votes[index];
+                    }
+                });
+            }
+        }
+
+        // Salvar votos no localStorage
+        function saveLogoVotes() {
+            const votes = tshirts.map(shirt => shirt.votes);
+            localStorage.setItem('logoVotes', JSON.stringify(votes));
+        }
+        
+        function saveColorVotes() {
+            const votes = colors.map(color => color.votes);
+            localStorage.setItem('colorVotes', JSON.stringify(votes));
+        }
+
+        // Renderizar cards de votação de Cores
+        function renderColorCards() {
+            const grid = document.getElementById('colorGrid');
+            grid.innerHTML = '';
+            
+            const totalColorVotes = colors.reduce((sum, color) => sum + color.votes, 0);
+
+            colors.forEach((color) => {
+                const card = document.createElement('div');
+                card.className = 'color-option';
+                
+                const percentage = totalColorVotes > 0 ? (color.votes / totalColorVotes * 100).toFixed(1) : 0;
+                
+                card.innerHTML = `
+                    <img src="images/${color.image}" alt="${color.name}">
+                    <div class="color-name">${color.name}</div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Votos: <strong>${color.votes}</strong></span>
+                            <span>${percentage}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                    <button class="color-vote-btn" onclick="voteForColor('${color.id}')">
+                        VOTAR NESTA COR
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        
+        // Registrar voto de Cor
+        function voteForColor(id) {
+            const color = colors.find(c => c.id === id);
+            if (color) {
+                color.votes++;
+                saveColorVotes();
+                renderColorCards();
+            }
+        }
+
+        // Renderizar cards de votação de Logotipos
+        function renderLogoVotingCards() {
+            const grid = document.getElementById('logoVotingGrid');
+            grid.innerHTML = '';
+
+            const totalLogoVotes = tshirts.reduce((sum, shirt) => sum + shirt.votes, 0);
+
+            tshirts.forEach((shirt) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const percentage = totalLogoVotes > 0 ? (shirt.votes / totalLogoVotes * 100).toFixed(1) : 0;
+
+                card.innerHTML = `
+                    <div class="images-container">
+                        <div class="image-label">Frente</div>
+                        <div class="image-label back">Costas</div>
+                        <div class="card-number">${shirt.id}</div>
+                        <div class="image-wrapper">
+                            <img src="images/${shirt.front}" alt="${shirt.name} - Frente" loading="lazy">
+                        </div>
+                        <div class="image-wrapper">
+                            <img src="images/${shirt.back}" alt="${shirt.name} - Costas" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="voting-buttons">
+                        <button class="vote-btn like" onclick="voteForLogo(${shirt.id}, true)">
+                            <span class="emoji">👍</span> Gostei
+                        </button>
+                        <button class="vote-btn dislike" onclick="voteForLogo(${shirt.id}, false)">
+                            <span class="emoji">👎</span> Não Gostei
+                        </button>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label">
+                            <span>Votos: <strong>${shirt.votes}</strong></span>
+                            <span>${percentage}%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percentage}%"></div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Registrar voto de Logotipo
+        function voteForLogo(id, isLike) {
+            const shirt = tshirts.find(s => s.id === id);
+            if (shirt) {
+                // O botão de "Não Gostei" ainda conta como voto para o item
+                // A lógica de ranking é baseada no total de votos (like + dislike)
+                shirt.votes++; 
+                saveLogoVotes();
+                renderLogoVotingCards();
+                updateRanking();
+            }
+        }
+
+        // Atualizar ranking (Logotipos)
+        function updateRanking() {
+            const ranking = [...tshirts].sort((a, b) => b.votes - a.votes).slice(0, 6);
+            const rankingGrid = document.getElementById('rankingGrid');
+            rankingGrid.innerHTML = '';
+
+            ranking.forEach((shirt, index) => {
+                const item = document.createElement('div');
+                item.className = 'ranking-item';
+                item.innerHTML = `
+                    <div class="ranking-position">#${index + 1}</div>
+                    <div class="ranking-name">${shirt.name}</div>
+                    <div class="ranking-votes"><strong>${shirt.votes}</strong> votos</div>
+                `;
+                rankingGrid.appendChild(item);
+            });
+        }
+
+        // Countdown timer - AJUSTADO PARA HOJE ATÉ AMANHÃ MEIA-NOITE
+        function updateCountdown() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(23, 59, 59, 999); // Fim do dia de amanhã (23:59:59)
+
+            const timer = setInterval(() => {
+                const current = new Date();
+                const diff = tomorrow - current;
+
+                if (diff <= 0) {
+                    document.getElementById('countdown').textContent = '⏰ Votação Encerrada!';
+                    clearInterval(timer);
+                    return;
+                }
+
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown').textContent = 
+                    `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // Inicializar página
+        function init() {
+            initializeVotes();
+            renderColorCards();
+            renderLogoVotingCards();
+            updateRanking();
+            updateCountdown();
+
+            // Atualizar ranking a cada 2 segundos
+            setInterval(() => {
+                renderColorCards(); // Atualiza a barra de progresso das cores
+                updateRanking(); // Atualiza o ranking dos logotipos
+            }, 2000);
+        }
+
+        window.addEventListener('load', () => {
+            init();
+        });
+    </script>
+</body>
+</html>
+
